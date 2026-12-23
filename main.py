@@ -53,13 +53,15 @@ if SESSION_STRING:
     call = PyTgCalls(assistant)
 
 genius = None
+
 if GENIUS_TOKEN:
     import lyricsgenius
 
-    genius = lyricsgenius.Genius(
-        GENIUS_TOKEN, verbose=False, remove_section_headers=True,
-        skip_non_songs=True, timeout=15,
-    )
+    genius = lyricsgenius.Genius(GENIUS_TOKEN)
+    genius.verbose = False
+    genius.remove_section_headers = True
+    genius.skip_non_songs = True
+    genius.timeout = 15
 
 sp = None
 if SPOTIFY_ID and SPOTIFY_SECRET:

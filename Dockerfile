@@ -11,4 +11,4 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
-CMD ["python", "main.py"]
+CMD ["sh", "-c", "ls -la /app; python main.py"]
